@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dawn-alarm
+  labels: { app: dawn-alarm }
+spec:
+  replicas: 1                 # 저장이 파드 메모리라 1개
+  strategy: { type: Recreate }  # 새 판으로 바꾸는 사이 파드 2개가 따로 저장하지 않게(배포 때 10~20초 멈춤)
+  selector:
+    matchLabels: { app: dawn-alarm }
+  template:
+    metadata:
+      labels: { app: dawn-alarm }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      containers:
+        - name: app
+          image: IMAGE_PLACEHOLDER   # deploy.yml이 ECR 이미지 주소로 바꾼다
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: LLM_PROVIDER, value: "anthropic" }
+            - { name: LLM_MODEL, value: "claude-opus-5-5" }
+            - { name: LLM_EFFORT, value: "low" }
+            - { name: LLM_TIMEOUT_SEC, value: "8" }
+            - { name: TIMETABLE_PROVIDER, value: "demo" }
+          envFrom:
+            - secretRef: { name: dawn-alarm-secrets }   # ANTHROPIC_API_KEY, DEMO_TOKEN
+          readinessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 3, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 10, periodSeconds: 10 }
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]

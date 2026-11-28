@@ -1,0 +1,510 @@
+{
+ "source": "서울교통공사_노선별 지연시간 정보(공공데이터포털 15123586), 지연증명서 기반",
+ "period": "2025-09-01~2026-08-31 평일",
+ "note": "값은 그날 그 노선·방향·시간대의 최대 지연(분, 5분 단위). 지연 기록이 없는 날은 0. 열차 한 대 기준이 아니다.",
+ "slots": [
+  "첫차~09시",
+  "09시~18시",
+  "18시~막차"
+ ],
+ "table": {
+  "2호선": {
+   "외선": {
+    "첫차~09시": {
+     "p_delay5": 0.659,
+     "q50": 5,
+     "q80": 10,
+     "q90": 10,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.115,
+     "q50": 0,
+     "q80": 0,
+     "q90": 5,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.027,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 15,
+     "weekdays": 261
+    }
+   },
+   "내선": {
+    "09시~18시": {
+     "p_delay5": 0.103,
+     "q50": 0,
+     "q80": 0,
+     "q90": 5,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "첫차~09시": {
+     "p_delay5": 0.433,
+     "q50": 0,
+     "q80": 5,
+     "q90": 5,
+     "median_when_delayed": 5,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.031,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 17,
+     "weekdays": 261
+    }
+   }
+  },
+  "1호선": {
+   "상행선": {
+    "첫차~09시": {
+     "p_delay5": 0.398,
+     "q50": 0,
+     "q80": 10,
+     "q90": 15,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.054,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 12,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.004,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 15,
+     "weekdays": 261
+    }
+   },
+   "하행선": {
+    "09시~18시": {
+     "p_delay5": 0.057,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "첫차~09시": {
+     "p_delay5": 0.41,
+     "q50": 0,
+     "q80": 10,
+     "q90": 15,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.008,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 7,
+     "weekdays": 261
+    }
+   }
+  },
+  "4호선": {
+   "하행선": {
+    "첫차~09시": {
+     "p_delay5": 0.881,
+     "q50": 10,
+     "q80": 15,
+     "q90": 15,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.023,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 12,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.134,
+     "q50": 0,
+     "q80": 0,
+     "q90": 10,
+     "median_when_delayed": 15,
+     "weekdays": 261
+    }
+   },
+   "상행선": {
+    "첫차~09시": {
+     "p_delay5": 0.866,
+     "q50": 10,
+     "q80": 15,
+     "q90": 15,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.023,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 12,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.134,
+     "q50": 0,
+     "q80": 0,
+     "q90": 10,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    }
+   }
+  },
+  "3호선": {
+   "하행선": {
+    "첫차~09시": {
+     "p_delay5": 0.854,
+     "q50": 5,
+     "q80": 10,
+     "q90": 10,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.1,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.011,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 5,
+     "weekdays": 261
+    }
+   },
+   "상행선": {
+    "첫차~09시": {
+     "p_delay5": 0.847,
+     "q50": 5,
+     "q80": 10,
+     "q90": 10,
+     "median_when_delayed": 5,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.103,
+     "q50": 0,
+     "q80": 0,
+     "q90": 5,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.011,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 5,
+     "weekdays": 261
+    }
+   }
+  },
+  "7호선": {
+   "부천구청행": {
+    "첫차~09시": {
+     "p_delay5": 0.142,
+     "q50": 0,
+     "q80": 0,
+     "q90": 5,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.088,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.011,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 30,
+     "weekdays": 261
+    }
+   },
+   "장암행": {
+    "첫차~09시": {
+     "p_delay5": 0.126,
+     "q50": 0,
+     "q80": 0,
+     "q90": 5,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.065,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.011,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 20,
+     "weekdays": 261
+    }
+   },
+   "온수행": {
+    "첫차~09시": {
+     "p_delay5": 0.069,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.008,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 15,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.038,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    }
+   }
+  },
+  "5호선": {
+   "마천행": {
+    "09시~18시": {
+     "p_delay5": 0.042,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "첫차~09시": {
+     "p_delay5": 0.046,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.008,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 15,
+     "weekdays": 261
+    }
+   },
+   "상일동행": {
+    "09시~18시": {
+     "p_delay5": 0.061,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "첫차~09시": {
+     "p_delay5": 0.057,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.004,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 15,
+     "weekdays": 261
+    }
+   },
+   "방화행": {
+    "09시~18시": {
+     "p_delay5": 0.057,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "첫차~09시": {
+     "p_delay5": 0.115,
+     "q50": 0,
+     "q80": 0,
+     "q90": 5,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.008,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    }
+   }
+  },
+  "6호선": {
+   "봉화산행": {
+    "첫차~09시": {
+     "p_delay5": 0.034,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.023,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "18시~막차": {
+     "p_delay5": 0.004,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    }
+   },
+   "응암순환행": {
+    "첫차~09시": {
+     "p_delay5": 0.027,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.015,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    }
+   }
+  },
+  "8호선": {
+   "암사행": {
+    "18시~막차": {
+     "p_delay5": 0.004,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 20,
+     "weekdays": 261
+    },
+    "첫차~09시": {
+     "p_delay5": 0.031,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.011,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    }
+   },
+   "모란행": {
+    "18시~막차": {
+     "p_delay5": 0.004,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 20,
+     "weekdays": 261
+    },
+    "09시~18시": {
+     "p_delay5": 0.015,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    },
+    "첫차~09시": {
+     "p_delay5": 0.031,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 10,
+     "weekdays": 261
+    }
+   }
+  },
+  "9호선": {
+   "하행선": {
+    "09시~18시": {
+     "p_delay5": 0.004,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 15,
+     "weekdays": 261
+    }
+   },
+   "상행선": {
+    "09시~18시": {
+     "p_delay5": 0.004,
+     "q50": 0,
+     "q80": 0,
+     "q90": 0,
+     "median_when_delayed": 15,
+     "weekdays": 261
+    }
+   }
+  }
+ }
+}

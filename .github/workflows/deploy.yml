@@ -1,0 +1,51 @@
+# main에 push되면 ECR로 이미지를 올리고 EKS에 배포한다.
+# 저장소 Settings → Variables에 AWS_ROLE_ARN, AWS_REGION, ECR_REPOSITORY, EKS_CLUSTER, K8S_NAMESPACE를 넣는다(비밀 아님).
+# Secrets에는 ANTHROPIC_API_KEY, DEMO_TOKEN만 넣는다. AWS 키는 넣지 않는다(OIDC 역할로 받는다).
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write   # OIDC
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    if: vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2
+      - name: 이미지 빌드·푸시
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}
+        run: |
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: kubeconfig
+        run: aws eks update-kubeconfig --name "${{ vars.EKS_CLUSTER }}" --region "${{ vars.AWS_REGION }}"
+      - name: 앱 Secret 갱신(키를 echo하지 않는다)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DEMO_TOKEN: ${{ secrets.DEMO_TOKEN }}
+          NS: ${{ vars.K8S_NAMESPACE || 'default' }}
+        run: |
+          kubectl -n "$NS" create secret generic dawn-alarm-secrets \
+            --from-literal=ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+            --from-literal=DEMO_TOKEN="$DEMO_TOKEN" \
+            --dry-run=client -o yaml | kubectl apply -f -
+      - name: 배포
+        env:
+          NS: ${{ vars.K8S_NAMESPACE || 'default' }}
+        run: |
+          sed "s|IMAGE_PLACEHOLDER|$IMAGE|" k8s/deployment.yaml | kubectl -n "$NS" apply -f -
+          kubectl -n "$NS" apply -f k8s/service.yaml
+          kubectl -n "$NS" rollout status deployment/dawn-alarm --timeout=180s
+          kubectl -n "$NS" get service dawn-alarm

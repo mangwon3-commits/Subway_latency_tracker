@@ -1,0 +1,5 @@
+# 버전을 고정한다(공급망 공격·깨짐 방지). 올릴 때는 일부러, 한 번에 하나씩.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+anthropic==2.14.0
+pydantic==2.13.5

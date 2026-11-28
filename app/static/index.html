@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새벽 알람 에이전트</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>새벽 알람 에이전트 <span class="badge demo">플랜 B · 시연용</span></h1>
+  <p class="sub">밤사이 공지·기사를 AI가 읽고, 내가 탈 열차의 지연을 예측해 알람을 맞춥니다.</p>
+</header>
+
+<main>
+  <section class="phone" aria-label="사용자 알람 화면">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="alarm" id="alarm">
+      <p class="muted">불러오는 중…</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="AI가 한 일">
+    <h2>AI가 한 일 <span class="muted" id="panel-ms"></span></h2>
+    <div id="panel"><p class="muted">아래에서 밤을 고르고 [다음 글 ▶]을 누르세요.</p></div>
+  </section>
+</main>
+
+<section class="controls" aria-label="밤 재생">
+  <div class="row">
+    <label>밤 재생 <span class="badge demo">시연용</span>
+      <select id="night"></select>
+    </label>
+    <button id="btn-start">처음부터</button>
+    <button id="btn-next" class="primary">다음 글 ▶</button>
+    <button id="btn-auto">자동 재생</button>
+    <span class="muted" id="progress"></span>
+  </div>
+  <ol id="timeline" class="timeline"></ol>
+  <details>
+    <summary>글 붙여 넣어 판단해 보기</summary>
+    <input id="live-title" placeholder="제목(선택)">
+    <textarea id="live-text" rows="4" maxlength="2000" placeholder="공지·기사 문장을 붙여 넣으세요"></textarea>
+    <button id="btn-live">판단해 보기</button>
+  </details>
+  <p class="error" id="error" role="alert" hidden></p>
+</section>
+
+<footer class="muted">
+  시간표는 시연용 가상 시간표입니다. 평소 지연은 서울교통공사 「노선별 지연시간 정보」(2025-09~2026-08, 지연증명서 기준 시간대 최대 지연)로 잡은 보수적인 범위이고,
+  사건별 추가 지연은 가정값입니다.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

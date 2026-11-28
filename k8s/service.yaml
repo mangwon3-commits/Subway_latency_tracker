@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dawn-alarm
+spec:
+  type: LoadBalancer   # 주최 측 환경이 다른 방식(Ingress 등)을 쓰면 맞춘다
+  selector: { app: dawn-alarm }
+  ports:
+    - { port: 80, targetPort: 8000 }

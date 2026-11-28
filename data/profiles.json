@@ -1,0 +1,41 @@
+[
+ {
+  "id": "sanbon",
+  "name": "산본 → 사당 (4호선 상행)",
+  "line": "4호선",
+  "direction": "상행선",
+  "from_station": "산본",
+  "to_station": "사당",
+  "desired_departure": "07:32",
+  "arrive_by": "08:30",
+  "usual_wake": "06:40",
+  "minutes_to_station": 25,
+  "max_earlier_min": 30
+ },
+ {
+  "id": "sindorim",
+  "name": "신도림 → 강남 (2호선 내선)",
+  "line": "2호선",
+  "direction": "내선",
+  "from_station": "신도림",
+  "to_station": "강남",
+  "desired_departure": "08:05",
+  "arrive_by": "08:50",
+  "usual_wake": "07:00",
+  "minutes_to_station": 20,
+  "max_earlier_min": 30
+ },
+ {
+  "id": "guro",
+  "name": "구로 → 시청 (1호선 상행)",
+  "line": "1호선",
+  "direction": "상행선",
+  "from_station": "구로",
+  "to_station": "시청",
+  "desired_departure": "07:50",
+  "arrive_by": "08:40",
+  "usual_wake": "06:50",
+  "minutes_to_station": 20,
+  "max_earlier_min": 30
+ }
+]
